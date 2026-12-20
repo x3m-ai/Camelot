@@ -22,13 +22,13 @@
 
 ## Linux (Ubuntu) - Morgana Server
 
-The Linux server is distributed exactly like the Windows build: a signed-off `.deb` here,
+The Linux server is distributed exactly like the Windows build: an installer here,
 verified by SHA-256, nothing else to fetch.
 
 One line on a fresh Ubuntu host (root), from this folder:
 
 ```
-curl -fsSL https://raw.githubusercontent.com/x3m-ai/Camelot/main/morgana/Install/install-linux-1.1.10+build4-74b06a9a.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/x3m-ai/Camelot/main/morgana/Install/install-linux-1.1.10-37a94ead.sh | sudo bash
 ```
 
 Add `--port 8888` to choose the port. The installer verifies the bundle digest,
@@ -38,7 +38,7 @@ unit, TLS generated on first start, CA added to the trust store). Afterwards:
 
 Updates are one line on the installed host: `sudo morgana-update`.
 
-Files: `install-linux.sh`, `morgana-server_<version>_amd64.deb` (+ `.sha256`),
+Files: `install-linux.sh`, `morgana-linux-<version>-<sha8>.tar.gz` (+ `.sha256`),
 listed in `SHA256SUMS.txt`. Verified on a clean Ubuntu 26.04 VM on 20 Dec 2026.
 
 
