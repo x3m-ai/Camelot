@@ -29,9 +29,9 @@ if [ -z "$BUNDLE" ]; then
     BUNDLE="$TMP/$NAME"
 else
     [ -f "$BUNDLE" ] || { echo "[ERROR] Bundle not found: $BUNDLE" >&2; exit 1; }
-    echo "b47e6a88071b02403156942a25dc8f62a40caafa0bac510ec9e53426d3ea8092  $BUNDLE" > "$TMP/check.sha256"
+    echo "18c95720fd7c85c1ece0a9dd5d6692393e0ec150012f84000ea290a56d132827  $BUNDLE" > "$TMP/check.sha256"
 fi
-EXPECTED=b47e6a88071b02403156942a25dc8f62a40caafa0bac510ec9e53426d3ea8092
+EXPECTED=18c95720fd7c85c1ece0a9dd5d6692393e0ec150012f84000ea290a56d132827
 ACTUAL=$(sha256sum "$BUNDLE" | cut -d' ' -f1)
 [ "$ACTUAL" = "$EXPECTED" ] || { echo "[ERROR] Bundle digest mismatch: $ACTUAL" >&2; exit 1; }
 echo "[OK] Bundle digest verified."
@@ -51,7 +51,7 @@ set -euo pipefail
 BASE="https://raw.githubusercontent.com/x3m-ai/Camelot/main/morgana/Install"
 [ "$(id -u)" -eq 0 ] || { echo "[ERROR] Run as root." >&2; exit 1; }
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
-curl -fsSL "$BASE/install-linux.sh" -o "$TMP/install-linux.sh"
+curl -fsSL "$BASE/install-linux.sh?t=$(date +%s)" -o "$TMP/install-linux.sh"
 bash "$TMP/install-linux.sh" "$@"
 UPD
 chmod 0755 /usr/local/bin/morgana-update
