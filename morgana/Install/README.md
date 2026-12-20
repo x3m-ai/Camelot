@@ -28,7 +28,7 @@ verified by SHA-256, nothing else to fetch.
 One line on a fresh Ubuntu host (root), from this folder:
 
 ```
-curl -fsSL https://raw.githubusercontent.com/x3m-ai/Camelot/main/morgana/Install/install-linux-1.1.10+build3-cc7a0465.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/x3m-ai/Camelot/main/morgana/Install/install-linux-1.1.10+build4-74b06a9a.sh | sudo bash
 ```
 
 Add `--port 8888` to choose the port. The installer verifies the bundle digest,
