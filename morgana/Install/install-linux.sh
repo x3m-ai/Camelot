@@ -29,9 +29,9 @@ if [ -z "$BUNDLE" ]; then
     BUNDLE="$TMP/$NAME"
 else
     [ -f "$BUNDLE" ] || { echo "[ERROR] Bundle not found: $BUNDLE" >&2; exit 1; }
-    echo "18c95720fd7c85c1ece0a9dd5d6692393e0ec150012f84000ea290a56d132827  $BUNDLE" > "$TMP/check.sha256"
+    echo "75e87f9774821c78cd9fd61630e71da5121267c3c95cca3e68efac1d3ee1fb94  $BUNDLE" > "$TMP/check.sha256"
 fi
-EXPECTED=18c95720fd7c85c1ece0a9dd5d6692393e0ec150012f84000ea290a56d132827
+EXPECTED=75e87f9774821c78cd9fd61630e71da5121267c3c95cca3e68efac1d3ee1fb94
 ACTUAL=$(sha256sum "$BUNDLE" | cut -d' ' -f1)
 [ "$ACTUAL" = "$EXPECTED" ] || { echo "[ERROR] Bundle digest mismatch: $ACTUAL" >&2; exit 1; }
 echo "[OK] Bundle digest verified."
