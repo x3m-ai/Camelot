@@ -29,9 +29,9 @@ if [ -z "$BUNDLE" ]; then
     BUNDLE="$TMP/$NAME"
 else
     [ -f "$BUNDLE" ] || { echo "[ERROR] Bundle not found: $BUNDLE" >&2; exit 1; }
-    echo "cf89381f0a5afae03aaf40d2ac74668d71fad880ce330917bb31ba1750c6c1b5  $BUNDLE" > "$TMP/check.sha256"
+    echo "b47e6a88071b02403156942a25dc8f62a40caafa0bac510ec9e53426d3ea8092  $BUNDLE" > "$TMP/check.sha256"
 fi
-EXPECTED=cf89381f0a5afae03aaf40d2ac74668d71fad880ce330917bb31ba1750c6c1b5
+EXPECTED=b47e6a88071b02403156942a25dc8f62a40caafa0bac510ec9e53426d3ea8092
 ACTUAL=$(sha256sum "$BUNDLE" | cut -d' ' -f1)
 [ "$ACTUAL" = "$EXPECTED" ] || { echo "[ERROR] Bundle digest mismatch: $ACTUAL" >&2; exit 1; }
 echo "[OK] Bundle digest verified."
@@ -44,4 +44,15 @@ find "$TMP/deploy" -name '*.sh' -exec chmod 0755 {} + 2>/dev/null || true
 PORT_ARG=""
 [ -n "${PORT:-}" ] && PORT_ARG="--port $PORT"
 bash "$TMP/deploy/linux/install.sh" --source "$TMP" $PORT_ARG
+# Updates come from the same public folder, not from a local server.
+cat > /usr/local/bin/morgana-update <<'UPD'
+#!/usr/bin/env bash
+set -euo pipefail
+BASE="https://raw.githubusercontent.com/x3m-ai/Camelot/main/morgana/Install"
+[ "$(id -u)" -eq 0 ] || { echo "[ERROR] Run as root." >&2; exit 1; }
+TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
+curl -fsSL "$BASE/install-linux.sh" -o "$TMP/install-linux.sh"
+bash "$TMP/install-linux.sh" "$@"
+UPD
+chmod 0755 /usr/local/bin/morgana-update
 echo "[SUCCESS] Open https://<host>:8888/ui/ and change admin/admin."
