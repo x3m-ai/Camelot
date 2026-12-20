@@ -28,7 +28,7 @@ verified by SHA-256, nothing else to fetch.
 One line on a fresh Ubuntu host (root), from this folder:
 
 ```
-curl -fsSL https://raw.githubusercontent.com/x3m-ai/Camelot/main/morgana/Install/install-linux-1.1.10-37a94ead.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/x3m-ai/Camelot/main/morgana/Install/install-linux.sh | sudo bash
 ```
 
 Add `--port 8888` to choose the port. The installer verifies the bundle digest,
@@ -38,7 +38,7 @@ unit, TLS generated on first start, CA added to the trust store). Afterwards:
 
 Updates are one line on the installed host: `sudo morgana-update`.
 
-Files: `install-linux.sh`, `morgana-linux-<version>-<sha8>.tar.gz` (+ `.sha256`),
+Files: `install-linux.sh` (stable pointer), `install-linux-<version>-<sha8>.sh`, `morgana-linux-<version>-<sha8>.tar.gz` (+ `.sha256`),
 listed in `SHA256SUMS.txt`. Verified on a clean Ubuntu 26.04 VM on 20 Dec 2026.
 
 

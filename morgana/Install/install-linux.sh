@@ -1,15 +1,12 @@
 #!/usr/bin/env bash
-# Morgana Server for Ubuntu - one-line installer (morgana-linux-1.1.10-37a94ead.tar.gz).
-#   curl -fsSL https://raw.githubusercontent.com/x3m-ai/Camelot/main/morgana/Install/install-linux-1.1.10-37a94ead.sh | sudo bash
-# Local bundle instead of the download: add --bundle /path/to/morgana-linux-1.1.10-37a94ead.tar.gz
+# Morgana Server for Ubuntu - latest release.
+#   curl -fsSL <this file> | sudo bash
 set -euo pipefail
-NAME="morgana-linux-1.1.10-37a94ead.tar.gz"
 BASE="https://raw.githubusercontent.com/x3m-ai/Camelot/main/morgana/Install"
-BUNDLE=""
+PORT_ARG=""
 while [ $# -gt 0 ]; do
     case "$1" in
-        --bundle) BUNDLE=${2:?}; shift 2 ;;
-        --port)   PORT=${2:?}; shift 2 ;;
+        --port) PORT_ARG="--port ${2:?}"; shift 2 ;;
         *) echo "[ERROR] Unknown argument: $1" >&2; exit 1 ;;
     esac
 done
@@ -22,35 +19,17 @@ for cmd in curl sha256sum tar; do
     }
 done
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
-if [ -z "$BUNDLE" ]; then
-    echo "[INFO] Downloading $NAME ..."
-    curl -fsSL "$BASE/$NAME" -o "$TMP/$NAME"
-    BUNDLE="$TMP/$NAME"
-else
-    [ -f "$BUNDLE" ] || { echo "[ERROR] Bundle not found: $BUNDLE" >&2; exit 1; }
-fi
-EXPECTED=37a94ead02b255f66e52f657fe076f2db3431bab792795495fafd46812d0e65c
-ACTUAL=$(sha256sum "$BUNDLE" | cut -d' ' -f1)
-[ "$ACTUAL" = "$EXPECTED" ] || { echo "[ERROR] Bundle digest mismatch: $ACTUAL" >&2; exit 1; }
-echo "[OK] Bundle digest verified."
-tar -xzf "$BUNDLE" -C "$TMP"
+NAME=$(curl -fsSL "$BASE/linux-latest?t=$(date +%s)")
+case "$NAME" in morgana-linux-*.tar.gz) ;; *) echo "[ERROR] Bad release pointer: $NAME" >&2; exit 1 ;; esac
+echo "[INFO] Downloading $NAME ..."
+curl -fsSL "$BASE/$NAME" -o "$TMP/$NAME"
+curl -fsSL "$BASE/$NAME.sha256" -o "$TMP/$NAME.sha256"
+(cd "$TMP" && sha256sum -c "$NAME.sha256")
+tar -xzf "$TMP/$NAME" -C "$TMP"
 chmod 0755 "$TMP/morgana-server" 2>/dev/null || true
 for f in "$TMP"/morgana-agent "$TMP"/morgana-worker "$TMP"/morgana-seed; do
     if [ -f "$f" ]; then chmod 0755 "$f"; fi
 done
 find "$TMP/deploy" -name '*.sh' -exec chmod 0755 {} + 2>/dev/null || true
-PORT_ARG=""
-[ -n "${PORT:-}" ] && PORT_ARG="--port $PORT"
 bash "$TMP/deploy/linux/install.sh" --source "$TMP" $PORT_ARG
-# Updates come from the same public folder, not from a local server.
-cat > /usr/local/bin/morgana-update <<'UPD'
-#!/usr/bin/env bash
-set -euo pipefail
-BASE="https://raw.githubusercontent.com/x3m-ai/Camelot/main/morgana/Install"
-[ "$(id -u)" -eq 0 ] || { echo "[ERROR] Run as root." >&2; exit 1; }
-TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
-curl -fsSL "$BASE/install-linux.sh?t=$(date +%s)" -o "$TMP/install-linux.sh"
-bash "$TMP/install-linux.sh" "$@"
-UPD
-chmod 0755 /usr/local/bin/morgana-update
 echo "[SUCCESS] Open https://<host>:8888/ui/ and change admin/admin."
