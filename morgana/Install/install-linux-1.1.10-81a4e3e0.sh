@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Morgana Server for Ubuntu - one-line installer (morgana-linux-1.1.10-37a94ead.tar.gz).
-#   curl -fsSL https://raw.githubusercontent.com/x3m-ai/Camelot/main/morgana/Install/install-linux-1.1.10-37a94ead.sh | sudo bash
-# Local bundle instead of the download: add --bundle /path/to/morgana-linux-1.1.10-37a94ead.tar.gz
+# Morgana Server for Ubuntu - one-line installer (morgana-linux-1.1.10-81a4e3e0.tar.gz).
+#   curl -fsSL https://raw.githubusercontent.com/x3m-ai/Camelot/main/morgana/Install/install-linux-1.1.10-81a4e3e0.sh | sudo bash
+# Local bundle instead of the download: add --bundle /path/to/morgana-linux-1.1.10-81a4e3e0.tar.gz
 set -euo pipefail
-NAME="morgana-linux-1.1.10-37a94ead.tar.gz"
+NAME="morgana-linux-1.1.10-81a4e3e0.tar.gz"
 BASE="https://raw.githubusercontent.com/x3m-ai/Camelot/main/morgana/Install"
 BUNDLE=""
 while [ $# -gt 0 ]; do
@@ -29,7 +29,7 @@ if [ -z "$BUNDLE" ]; then
 else
     [ -f "$BUNDLE" ] || { echo "[ERROR] Bundle not found: $BUNDLE" >&2; exit 1; }
 fi
-EXPECTED=37a94ead02b255f66e52f657fe076f2db3431bab792795495fafd46812d0e65c
+EXPECTED=81a4e3e013b2f2eebf15d713d18d6de2943c51070f967057fc463fb5768f3e98
 ACTUAL=$(sha256sum "$BUNDLE" | cut -d' ' -f1)
 [ "$ACTUAL" = "$EXPECTED" ] || { echo "[ERROR] Bundle digest mismatch: $ACTUAL" >&2; exit 1; }
 echo "[OK] Bundle digest verified."
