@@ -1,4 +1,4 @@
-﻿# Morgana - Installation Guide
+# Morgana - Installation Guide
 
 > **Current release: morgana-v1.1.10** (16 December 2026) - installation-test candidate, directory distribution, clean installation database, optional local AI Pack. VM acceptance pending.
 
@@ -9,7 +9,8 @@
 
 > **This build is an installation-test candidate.** It has been built and signed.
 > A candidate in the public folder is not an accepted release: it has **not yet
-> been accepted on a clean Windows VM**. Treat it as a candidate, not as a
+> been accepted on a clean Windows VM**. The Linux server build below has been
+> accepted on a clean Ubuntu VM (20 Dec 2026). Treat it as a candidate, not as a
 > production-accepted release.
 
 > **Responsible use:** Morgana must only be used for authorised Red Team and
@@ -18,6 +19,28 @@
 > testing against systems without explicit written permission.
 
 ---
+
+## Linux (Ubuntu) - Morgana Server
+
+The Linux server is distributed exactly like the Windows build: a file here,
+verified by SHA-256, nothing else to fetch.
+
+One line on a fresh Ubuntu host (root), from this folder:
+
+```
+curl -fsSL https://raw.githubusercontent.com/x3m-ai/Camelot/main/morgana/Install/install-linux.sh | sudo bash
+```
+
+Add `--port 8888` to choose the port. The installer verifies the bundle digest,
+extracts it and runs the standard installer (dedicated `morgana` user, systemd
+unit, TLS generated on first start, CA added to the trust store). Afterwards:
+`https://<host>:8888/ui/`, login `admin@admin.com` / `admin`, then change it.
+
+Updates are one line on the installed host: `sudo morgana-update`.
+
+Files: `install-linux.sh`, `morgana-linux-<version>.tar.gz` (+ `.sha256`),
+listed in `SHA256SUMS.txt`. Verified on a clean Ubuntu 26.04 VM on 20 Dec 2026.
+
 
 ## What is in this folder
 
