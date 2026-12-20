@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Morgana Server for Ubuntu - one-line installer (morgana-linux-1.1.10-e9975a15.tar.gz).
-#   curl -fsSL https://raw.githubusercontent.com/x3m-ai/Camelot/main/morgana/Install/install-linux-1.1.10-e9975a15.sh | sudo bash
-# Local bundle instead of the download: add --bundle /path/to/morgana-linux-1.1.10-e9975a15.tar.gz
+# Morgana Server for Ubuntu - one-line installer (morgana-server_1.1.10+b2-b3a53724_amd64.deb).
+#   curl -fsSL https://raw.githubusercontent.com/x3m-ai/Camelot/main/morgana/Install/install-linux-1.1.10+b2-b3a53724.sh | sudo bash
+# Local package instead of the download: add --bundle /path/to/morgana-server_1.1.10+b2-b3a53724_amd64.deb
 set -euo pipefail
-NAME="morgana-linux-1.1.10-e9975a15.tar.gz"
+NAME="morgana-server_1.1.10+b2-b3a53724_amd64.deb"
 BASE="https://raw.githubusercontent.com/x3m-ai/Camelot/main/morgana/Install"
 BUNDLE=""
 while [ $# -gt 0 ]; do
@@ -27,21 +27,13 @@ if [ -z "$BUNDLE" ]; then
     curl -fsSL "$BASE/$NAME" -o "$TMP/$NAME"
     BUNDLE="$TMP/$NAME"
 else
-    [ -f "$BUNDLE" ] || { echo "[ERROR] Bundle not found: $BUNDLE" >&2; exit 1; }
+    [ -f "$BUNDLE" ] || { echo "[ERROR] Package not found: $BUNDLE" >&2; exit 1; }
 fi
-EXPECTED=e9975a15fb2fbe6b4d9749323edef5999a246e1ed2216e4fa052eff2ca44b666
+EXPECTED=b3a5372401d4e4321b196f5f91d1fdf6cc98cf5fc13c137ec99cf6a0fe2e7e48
 ACTUAL=$(sha256sum "$BUNDLE" | cut -d' ' -f1)
 [ "$ACTUAL" = "$EXPECTED" ] || { echo "[ERROR] Bundle digest mismatch: $ACTUAL" >&2; exit 1; }
 echo "[OK] Bundle digest verified."
-tar -xzf "$BUNDLE" -C "$TMP"
-chmod 0755 "$TMP/morgana-server" 2>/dev/null || true
-for f in "$TMP"/morgana-agent "$TMP"/morgana-worker "$TMP"/morgana-seed; do
-    if [ -f "$f" ]; then chmod 0755 "$f"; fi
-done
-find "$TMP/deploy" -name '*.sh' -exec chmod 0755 {} + 2>/dev/null || true
-PORT_ARG=""
-[ -n "${PORT:-}" ] && PORT_ARG="--port $PORT"
-bash "$TMP/deploy/linux/install.sh" --source "$TMP" $PORT_ARG
+apt-get install -y "$BUNDLE"
 # Updates come from the same public folder, not from a local server.
 cat > /usr/local/bin/morgana-update <<'UPD'
 #!/usr/bin/env bash
