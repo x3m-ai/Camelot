@@ -25,13 +25,11 @@ TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 if [ -z "$BUNDLE" ]; then
     echo "[INFO] Downloading $NAME ..."
     curl -fsSL "$BASE/$NAME" -o "$TMP/$NAME"
-    curl -fsSL "$BASE/$NAME.sha256" -o "$TMP/$NAME.sha256"
     BUNDLE="$TMP/$NAME"
 else
     [ -f "$BUNDLE" ] || { echo "[ERROR] Bundle not found: $BUNDLE" >&2; exit 1; }
-    echo "75e87f9774821c78cd9fd61630e71da5121267c3c95cca3e68efac1d3ee1fb94  $BUNDLE" > "$TMP/check.sha256"
 fi
-EXPECTED=75e87f9774821c78cd9fd61630e71da5121267c3c95cca3e68efac1d3ee1fb94
+EXPECTED=df497379521eec57eeacdb3fa18595a0f182e4531f8018b8df6c156447111bfc
 ACTUAL=$(sha256sum "$BUNDLE" | cut -d' ' -f1)
 [ "$ACTUAL" = "$EXPECTED" ] || { echo "[ERROR] Bundle digest mismatch: $ACTUAL" >&2; exit 1; }
 echo "[OK] Bundle digest verified."
