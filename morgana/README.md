@@ -1804,7 +1804,7 @@ Users store identity provider, role, enabled state, workspaces, and Tags. Tag De
 
 ## 21. Merlino Integration
 
-Morgana implements the API contract expected by Merlino. Historical compatibility names may appear in Merlino settings, but Morgana documentation and operations use Morgana terms.
+Merlino is a feature inside Morgana; this section documents the contract the **optional Excel add-in** uses, so a workbook can drive the same platform API. Historical compatibility names may appear in add-in settings, but Morgana documentation and operations use Morgana terms.
 
 ### 21.1 Prerequisites
 

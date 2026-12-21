@@ -216,7 +216,9 @@ For the fullest workflow, use a current Excel Desktop build on Windows. In parti
 
 ## 5. Install Merlino
 
-Merlino is distributed through the Microsoft Marketplace and installed from inside Excel. Customers do not download an installer or run a BAT file.
+> The Merlino **feature** needs no installation: it ships with Morgana. This section covers the **optional Excel add-in** only.
+
+The add-in is distributed through the Microsoft Marketplace and installed from inside Excel. Customers do not download an installer or run a BAT file.
 
 ### 5.1 Install from Excel
 

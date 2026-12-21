@@ -9,7 +9,7 @@
 
 Morgana is free to download from Camelot. No access request is required to obtain the software.
 
-**Download Morgana:** the Camelot distribution is the Windows installer `Morgana-Server-Setup.exe` from the [Install folder](https://github.com/x3m-ai/Camelot/tree/main/morgana/Install). The exact candidate version, SHA-256 and signature are in the [release manifest](https://github.com/x3m-ai/Camelot/blob/main/morgana/Install/release-manifest.json). Linux server functionality exists in the product, but Camelot does not publish a Linux package or source guide; contact support@x3m.ai to confirm the current approved procedure.
+**Download Morgana:** the Camelot distribution is the Windows installer `Morgana-Server-Setup.exe` from the [Install folder](https://github.com/x3m-ai/Camelot/tree/main/morgana/Install). The exact candidate version, SHA-256 and signature are in the [release manifest](https://github.com/x3m-ai/Camelot/blob/main/morgana/Install/release-manifest.json). Linux server: `curl -fsSL https://raw.githubusercontent.com/x3m-ai/Camelot/main/morgana/Install/install-linux.sh | sudo bash` (or see the [Install folder](../../morgana/Install/README.md)); updates are `sudo morgana-update`.
 
 ---
 
@@ -139,4 +139,4 @@ See [Validation Packages in Merlino](../merlino/validation-packages.md) and [Mor
 
 ## Installation
 
-Morgana is free to download. The Camelot distribution is the Windows installer; Community is free and Professional/Service Provider are commercial plans. See the [Morgana Install Guide](../../morgana/Install/README.md) for the Windows installer (`Morgana-Server-Setup.exe`) and the exact installation steps. Linux server functionality exists in the product, but Camelot does not publish a Linux package or source guide; contact support@x3m.ai to confirm the current approved procedure.
+Morgana is free to download. The Camelot distribution is the Windows installer; Community is free and Professional/Service Provider are commercial plans. See the [Morgana Install Guide](../../morgana/Install/README.md) for the Windows installer (`Morgana-Server-Setup.exe`) and the exact installation steps. Linux server: `curl -fsSL https://raw.githubusercontent.com/x3m-ai/Camelot/main/morgana/Install/install-linux.sh | sudo bash` (or see the [Install folder](../../morgana/Install/README.md)); updates are `sudo morgana-update`.
