@@ -4,7 +4,7 @@
 > **Audience:** Red Team operators, Purple Teams, Detection Engineers, SOC analysts, and Morgana administrators  
 > **Product status:** Free to download from Camelot. Use only in environments covered by explicit written authorization.
 
-Morgana is an adversary-emulation and detection-assurance platform. The server runs on Windows and Linux (both stable); it coordinates endpoint Agents, Scripts, Chains, Campaigns, Tests, detection evidence, reports, and optional AI services through an HTTPS web interface and REST API.
+Morgana is an adversary-emulation and detection-assurance platform. The server runs on Ubuntu Linux (the operating system), and also on Windows; it coordinates endpoint Agents, Scripts, Chains, Campaigns, Tests, detection evidence, reports, and optional AI services through an HTTPS web interface and REST API.
 
 > [!CAUTION]
 > Morgana can execute PowerShell, command-shell, Bash, and Python content with the privileges of the Agent service. It also provides an interactive remote Console. Never expose Morgana to the public Internet. Place it on a dedicated, access-controlled test network and use it only against systems included in an approved rules-of-engagement document.
@@ -75,7 +75,7 @@ Some capabilities are optional because they depend on external services:
 - AI features require a configured cloud provider or a local inference service.
 - The optional Excel add-in is a front-end to the same API; the Merlino feature itself ships inside Morgana and needs nothing extra.
 
-The server runs on Windows and Linux; both platforms are stable. Linux Agents are supported alongside Windows Agents, and individual Tests may target Windows, Linux, or macOS based on their platform metadata.
+The server is built for **Ubuntu Linux** with systemd; it also runs on Windows, where a self-contained installer exists. Linux Agents are supported alongside Windows Agents, and individual Tests may target Windows, Linux, or macOS based on their platform metadata. Morgana is open source and arrives with open-source XDR/SIEM (Wazuh first) so detection evidence comes from the same open stack.
 
 ### 1.2 Core terminology
 

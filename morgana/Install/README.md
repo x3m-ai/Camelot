@@ -22,8 +22,9 @@
 
 ## Linux (Ubuntu) - Morgana Server
 
-The Linux server is distributed exactly like the Windows build: an installer here,
-verified by SHA-256, nothing else to fetch.
+**Linux is the operating system.** This is the reference installation: an installer
+here, verified by SHA-256, nothing else to fetch. Morgana also arrives with
+open-source XDR/SIEM (Wazuh first), so execution and detection evidence share one pack.
 
 One line on a fresh Ubuntu host (root), from this folder:
 
@@ -101,7 +102,7 @@ Get-FileHash .\morgana-ai-runtime-0.3.35.zip -Algorithm SHA256
 
 | Component | Requirement |
 |-----------|-------------|
-| Server OS | Windows 10 / 11 / Server 2019 or later (64-bit), or Ubuntu 22.04/24.04/26.04 on a systemd host |
+| Server OS | **Ubuntu 22.04/24.04/26.04 (Linux is the operating system).** Also runs on Windows 10 / 11 / Server 2019+ |
 | RAM | 512 MB minimum, 1 GB recommended (plus ~4 GB more for the local AI Pack) |
 | Disk | 500 MB minimum, plus ~6 GB if you install the local AI Pack |
 | Network | Agent machines must reach the server on **TCP 8888** |
