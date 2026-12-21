@@ -44,25 +44,25 @@
 
 ## What Is Camelot?
 
-**Camelot** is the community hub for the X3M.AI cybersecurity ecosystem. It brings together two powerful tools under one roof:
+**Camelot** is the community hub for the X3M.AI cybersecurity ecosystem. Morgana is the platform; Merlino is its threat-intelligence module. The Excel add-in is an optional integration for teams that already work in workbooks.
 
 | Tool | What It Does | Install |
 |---|---|---|
-| **Merlino** | Free Excel Add-in for Cyber Threat Intelligence -- MITRE ATT&CK analysis, coverage heatmaps, AI-powered threat review, CVE enrichment, MISP integration | [Install free](https://x3m.ai/merlino/) |
+| **Merlino** | Threat-intelligence module **inside Morgana** -- MITRE ATT&CK analysis, coverage heatmaps, AI-powered threat review, CVE enrichment, MISP integration. The Excel add-in is an optional front-end for existing workbooks | [Open the manual](merlino/README.md) |
 | **Morgana** | Advanced Red Team platform for adversary emulation and penetration testing — AI-powered test review, Excalibur curated attack packs, Purple Team automation. Free to download; Community is free, Professional and Service Provider are commercial plans | [Download free](https://github.com/x3m-ai/Camelot/blob/main/morgana/README.md#4-install-the-morgana-server) |
 
-Together, they form a **threat intelligence and adversary emulation workflow**: analyze threats in Merlino, synchronize capability intent and Validation Packages with Morgana, and execute authorized Red Team operations from Morgana.
+Merlino is not a separate product any more: the module runs inside Morgana, so threat analysis, capability intent and Validation Packages share one platform and one database. The Excel add-in remains available for importing and enriching existing workbook data, and is no longer on the critical path.
 
 > **Free download is not the same as all features free.** Merlino is free. Morgana Community is free; Professional and Service Provider require an activated commercial licence. Prices and current terms are on [x3m.ai/licensing](https://x3m.ai/licensing/).
 
 ---
 
-## Merlino -- CTI in Excel
+## Merlino -- CTI inside Morgana
 
-> ### [Merlino User and Administrator Manual](merlino/README.md)
-> Complete installation, workbook safety, CTI workflows, integrations, AI, reporting, administration, privacy, and troubleshooting guidance for the current add-in.
+> ### [Merlino module and Excel add-in manual](merlino/README.md)
+> The module lives in the Morgana UI. The manual documents that module and, separately, the optional Excel add-in for workbook-based data integration.
 
-Merlino transforms Microsoft Excel into a Cyber Threat Intelligence workbench. Core analysis runs in the workbook; optional Morgana, MISP, public-data, and AI workflows connect to external services.
+Merlino is the threat-intelligence half of Morgana: ATT&CK modelling, threat profiles, coverage and validation packages are part of the platform. The Excel add-in is a companion tool for teams that keep data in workbooks -- useful, optional, and replaceable by the UI.
 
 ### Key Capabilities
 

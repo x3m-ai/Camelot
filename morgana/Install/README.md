@@ -38,6 +38,18 @@ unit, TLS generated on first start, CA added to the trust store). Afterwards:
 
 Updates are one line on the installed host: `sudo morgana-update`.
 
+Before an install or upgrade:
+1. the host reaches the Internet (GitHub) and has `curl`;
+2. `timedatectl` reports a synchronised clock.
+
+After either command:
+1. `systemctl is-active morgana` -> `active`;
+2. `curl -sk https://127.0.0.1:8888/health` -> 200;
+3. open `https://<host>:8888/ui/`, change `admin/admin` on first login.
+
+A failed upgrade prints the reason, restores the previous binary and the
+database snapshot under `/var/backups/morgana/`, and exits 1.
+
 Files: `install-linux.sh` (stable pointer), `install-linux-<version>-<sha8>.sh`, `morgana-linux-<version>-<sha8>.tar.gz` (+ `.sha256`),
 listed in `SHA256SUMS.txt`. Verified on a clean Ubuntu 26.04 VM on 20 Dec 2026.
 
