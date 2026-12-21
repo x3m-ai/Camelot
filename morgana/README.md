@@ -179,18 +179,20 @@ Server and Agent versions are independent. The Morgana 0.4.x source declares Age
 
 ## 4. Install the Morgana Server
 
-Morgana is free to download. Obtain the current installer from the [Install directory](Install/) — specifically `Morgana-Server-Setup.exe`. The [release manifest](Install/release-manifest.json) records the candidate version, SHA-256 and signature. The GitHub `releases/latest` page is not a supported installer source for this distribution until its assets are aligned.
+Morgana is free to download. **On Ubuntu (the operating system):** one line, `curl -fsSL <Install folder>/install-linux.sh | sudo bash`, documented in [Install › Linux](Install/README.md#linux-ubuntu---morgana-server); upgrades are `sudo morgana-update`.
+
+On Windows: `Morgana-Server-Setup.exe` from the same [Install directory](Install/). The [release manifest](Install/release-manifest.json) records the candidate version, SHA-256 and signature. The GitHub `releases/latest` page is not a supported installer source for this distribution until its assets are aligned.
 
 ### 4.1 Pre-install checklist
 
 1. Confirm written authorization and the target scope.
-2. Select a dedicated Windows host on a protected network.
+2. Select a dedicated host on a protected network — Ubuntu is the default, Windows is supported.
 3. Confirm TCP 8888 is available.
 4. Define which operator and Agent networks may reach the port.
 5. Prepare a protected backup destination.
 6. Verify the installer source and publisher according to your software-assurance process.
 
-### 4.2 Interactive installation
+### 4.2 Windows installation (interactive)
 
 1. Sign in to Windows with an account that can elevate locally.
 2. Right-click `Morgana-Server-Setup.exe` and select **Run as administrator**.
@@ -218,9 +220,16 @@ The installer performs these actions:
 > [!WARNING]
 > A broad antivirus exclusion weakens host protection. Use a dedicated lab server, restrict access to the directory, and confirm the exclusion against organizational policy. Do not add exclusions to production endpoints merely to make an exercise succeed.
 
-### 4.3 Verify the service
+### 4.3 Verify the service (Ubuntu)
 
-Open an elevated PowerShell window on the server:
+```bash
+systemctl is-active morgana
+curl -sk https://127.0.0.1:8888/health
+```
+
+Both must succeed; `journalctl -u morgana -e` explains a failure.
+
+On Windows, open an elevated PowerShell window on the server:
 
 ```powershell
 Get-Service -Name Morgana
