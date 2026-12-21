@@ -179,7 +179,13 @@ Server and Agent versions are independent. The Morgana 0.4.x source declares Age
 
 ## 4. Install the Morgana Server
 
-Morgana is free to download. **On Ubuntu (the operating system):** one line, `curl -fsSL <Install folder>/install-linux.sh | sudo bash`, documented in [Install › Linux](Install/README.md#linux-ubuntu---morgana-server); upgrades are `sudo morgana-update`.
+Morgana is free to download. **On Ubuntu (the operating system):** one line:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/x3m-ai/Camelot/main/morgana/Install/install-linux.sh | sudo bash
+```
+
+It verifies the release digest and installs the service; upgrades are `sudo morgana-update`. Full procedure: [Install › Linux](Install/README.md#linux-ubuntu---morgana-server).
 
 On Windows: `Morgana-Server-Setup.exe` from the same [Install directory](Install/). The [release manifest](Install/release-manifest.json) records the candidate version, SHA-256 and signature. The GitHub `releases/latest` page is not a supported installer source for this distribution until its assets are aligned.
 
@@ -192,35 +198,7 @@ On Windows: `Morgana-Server-Setup.exe` from the same [Install directory](Install
 5. Prepare a protected backup destination.
 6. Verify the installer source and publisher according to your software-assurance process.
 
-### 4.2 Windows installation (interactive)
-
-1. Sign in to Windows with an account that can elevate locally.
-2. Right-click `Morgana-Server-Setup.exe` and select **Run as administrator**.
-3. Review the customer terms, select the acceptance checkbox, and choose the installation destination. The wizard does not continue without the checkbox.
-4. Optionally select the desktop Dashboard shortcut.
-5. Complete the wizard and wait for the post-install configuration to finish.
-6. Keep the final page open long enough to record the bootstrap sign-in information in an approved password vault. This manual does not reproduce it.
-
-The installer performs these actions:
-
-- Installs the 64-bit server and bundled Windows Agent binary.
-- Creates the `Morgana` Windows service under `LocalSystem`.
-- Sets the service to start automatically and configures restart-on-failure actions.
-- Creates the persistent data, database, log, certificate, and configuration directories.
-- Generates a random master API key, saves it under the protected Morgana configuration directory, and supplies it to the service.
-- Opens an inbound Windows Firewall rule for TCP 8888. The generated rule is not source-address restricted; scope it immediately after installation.
-- Attempts to add `%ProgramData%\Morgana` to Microsoft Defender exclusions.
-- Starts the server.
-- Generates a Morgana root CA and server certificate on first start.
-- Trusts the Morgana root CA on the server host.
-
-> [!IMPORTANT]
-> The account and password shown by the 0.4.x installer are fixed bootstrap values, not per-installation credentials. Change the password locally before allowing remote access. The installer finish page also contains an obsolete instruction to download Atomic Red Team content with **Refresh Canary Scripts**. Ignore it; the current workflow is **Scripts > Excalibur Script Packs > Refresh catalog**.
-
-> [!WARNING]
-> A broad antivirus exclusion weakens host protection. Use a dedicated lab server, restrict access to the directory, and confirm the exclusion against organizational policy. Do not add exclusions to production endpoints merely to make an exercise succeed.
-
-### 4.3 Verify the service (Ubuntu)
+### 4.2 Verify the service (Ubuntu)
 
 ```bash
 systemctl is-active morgana
@@ -250,6 +228,34 @@ https://localhost:8888/health
 ```
 
 Expected JSON includes `"status":"ok"` and the installed version.
+
+### 4.3 Windows installation (interactive)
+
+1. Sign in to Windows with an account that can elevate locally.
+2. Right-click `Morgana-Server-Setup.exe` and select **Run as administrator**.
+3. Review the customer terms, select the acceptance checkbox, and choose the installation destination. The wizard does not continue without the checkbox.
+4. Optionally select the desktop Dashboard shortcut.
+5. Complete the wizard and wait for the post-install configuration to finish.
+6. Keep the final page open long enough to record the bootstrap sign-in information in an approved password vault. This manual does not reproduce it.
+
+The installer performs these actions:
+
+- Installs the 64-bit server and bundled Windows Agent binary.
+- Creates the `Morgana` Windows service under `LocalSystem`.
+- Sets the service to start automatically and configures restart-on-failure actions.
+- Creates the persistent data, database, log, certificate, and configuration directories.
+- Generates a random master API key, saves it under the protected Morgana configuration directory, and supplies it to the service.
+- Opens an inbound Windows Firewall rule for TCP 8888. The generated rule is not source-address restricted; scope it immediately after installation.
+- Attempts to add `%ProgramData%\Morgana` to Microsoft Defender exclusions.
+- Starts the server.
+- Generates a Morgana root CA and server certificate on first start.
+- Trusts the Morgana root CA on the server host.
+
+> [!IMPORTANT]
+> The account and password shown by the 0.4.x installer are fixed bootstrap values, not per-installation credentials. Change the password locally before allowing remote access. The installer finish page also contains an obsolete instruction to download Atomic Red Team content with **Refresh Canary Scripts**. Ignore it; the current workflow is **Scripts > Excalibur Script Packs > Refresh catalog**.
+
+> [!WARNING]
+> A broad antivirus exclusion weakens host protection. Use a dedicated lab server, restrict access to the directory, and confirm the exclusion against organizational policy. Do not add exclusions to production endpoints merely to make an exercise succeed.
 
 ### 4.4 Silent installation
 
