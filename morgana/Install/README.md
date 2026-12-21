@@ -1,6 +1,6 @@
 # Morgana - Installation Guide
 
-> **Current release: morgana-v1.1.10** (16 December 2026) - installation-test candidate, directory distribution, clean installation database, optional local AI Pack. VM acceptance pending.
+> **Current release: morgana-v1.1.10** (16 December 2026) - installation-test candidate, directory distribution, clean installation database, optional local AI Pack. Linux server accepted on a clean VM; Windows acceptance pending.
 
 > **Morgana** is the X3M.AI Red Team execution and Test Intelligence platform for
 > Purple Teaming - adversary emulation, penetration testing and Purple Team
