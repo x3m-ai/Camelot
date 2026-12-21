@@ -111,7 +111,7 @@ Operator browser / Merlino
           |
           | HTTPS TCP 8888
           v
-Morgana Server (Windows service)
+Morgana Server (systemd service on Ubuntu)
           |
           | Agent long polling over HTTPS
           v
