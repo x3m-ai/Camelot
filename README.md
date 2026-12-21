@@ -49,7 +49,7 @@
 | Tool | What It Does | Install |
 |---|---|---|
 | **Merlino** | Threat-intelligence module **inside Morgana** -- MITRE ATT&CK analysis, coverage heatmaps, AI-powered threat review, CVE enrichment, MISP integration. The Excel add-in is an optional front-end for existing workbooks | [Open the manual](merlino/README.md) |
-| **Morgana** | Open-source cyber platform — cyber intelligence, red, blue and purple teaming, detection validation and 30,000+ scripts in one automated system. Free to download; commercial support optional | [Download free](https://github.com/x3m-ai/Camelot/blob/main/morgana/README.md#4-install-the-morgana-server) |
+| **Morgana** | Open-source cyber platform for **Ubuntu Linux** — cyber intelligence, red, blue and purple teaming, detection validation, 30,000+ scripts and open-source XDR/SIEM (Wazuh) in one automated pack. Free; commercial support optional | [Install](morgana/Install/README.md) |
 
 Merlino is not a separate product: the module runs inside Morgana, so threat analysis, capability intent and Validation Packages share one platform and one database. The Excel add-in remains as a plus for teams that already hold security data in workbooks \u2014 and is no longer on the critical path.
 
