@@ -142,20 +142,22 @@ Agents require no inbound listening port. Restrict server TCP 8888 to approved o
 
 ### 2.2 Persistent data
 
-The installed product keeps runtime state below `%ProgramData%\Morgana`. This includes the SQLite database, certificates, server and Agent logs, backups, configuration, provider credentials, detection data, and temporary execution files. Treat the entire directory as sensitive.
+Runtime state includes the SQLite database, certificates, server and Agent logs, backups, configuration, provider credentials, detection data and temporary execution files. Treat the directory as sensitive.
 
-The program files are installed below `%ProgramFiles%\Morgana Server` on a standard 64-bit Windows installation.
+| Host | Runtime state | Program files |
+|---|---|---|
+| Ubuntu (default) | `/var/lib/morgana` (service user `morgana`) | `/opt/morgana/server` |
+| Windows | `%ProgramData%\Morgana` | `%ProgramFiles%\Morgana Server` |
 
 ## 3. Requirements and Supported Platforms
 
 ### 3.1 Server
 
-- **Windows:** 64-bit Windows capable of running the Morgana installer and a Windows service,
-  with local administrator rights for installation, service changes, firewall changes, and
-  certificate trust.
-- **Linux:** server functionality exists in the product, but Camelot does not publish a Linux
-  package or source guide. Contact support@x3m.ai to confirm the current approved Linux server
-  procedure. There is no packaged Linux installer in the Camelot distribution.
+- **Ubuntu (the operating system):** 22.04/24.04/26.04 with systemd, root for the one-line
+  installer, `curl` present. Server certificate and CA are generated on first start.
+- **Windows (also supported):** 64-bit Windows capable of running the installer and a Windows
+  service, with local administrator rights for installation, service changes, firewall changes
+  and certificate trust.
 - A modern browser with JavaScript and local storage enabled.
 - TCP 8888 available, unless the installed service was explicitly configured for another port.
 - Outbound HTTPS to the services used by your deployment.
