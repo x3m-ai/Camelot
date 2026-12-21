@@ -59,6 +59,10 @@ listed in `SHA256SUMS.txt`. Verified on a clean Ubuntu 26.04 VM on 20 Dec 2026.
 | File | Purpose | Size | SHA-256 |
 |------|---------|------|---------|
 | `Morgana-Server-Setup.exe` | Windows installer. Contains the application, its runtime and a clean installation database. | 58.5 MB | `a2227949bc72c711c064f50476417912be7673fd426e07655e6339d483ec6c20` |
+| `install-linux.sh` | Ubuntu server installer, stable pointer: resolves the newest release and verifies it. | 2 KB | - |
+| `install-linux-<version>-<sha8>.sh` | Pinned Ubuntu installer for reproducible runs; carries the digest inline. | 2 KB | - |
+| `morgana-linux-<version>-<sha8>.tar.gz` | Ubuntu server bundle (binary, UI, agents, units). | ~77 MB | in `SHA256SUMS.txt` |
+| `linux-latest` | Pointer to the current Ubuntu bundle. | - | - |
 | `morgana-ai-runtime-0.3.35.zip` | Optional inference runtime for the local AI Pack. Only needed if you install the AI Pack. | 2.4 MB | `a86665c628fec26707c78a7f88733d0a09c15a3dffe234f465030c295d241b7d` |
 | `release-manifest.json` | Machine-readable release manifest: version, status, URLs, sizes, hashes, signature state. | - | - |
 | `SHA256SUMS.txt` | Checksums of the downloadable files. | - | - |
@@ -97,12 +101,12 @@ Get-FileHash .\morgana-ai-runtime-0.3.35.zip -Algorithm SHA256
 
 | Component | Requirement |
 |-----------|-------------|
-| Server OS | Windows 10 / 11 / Server 2019 or later (64-bit) |
+| Server OS | Windows 10 / 11 / Server 2019 or later (64-bit), or Ubuntu 22.04/24.04/26.04 on a systemd host |
 | RAM | 512 MB minimum, 1 GB recommended (plus ~4 GB more for the local AI Pack) |
 | Disk | 500 MB minimum, plus ~6 GB if you install the local AI Pack |
 | Network | Agent machines must reach the server on **TCP 8888** |
 | Browser | Chrome 120+ or Edge 120+ (for the web UI) |
-| Python / Go / Visual Studio | **None.** The installer is self-contained. |
+| Python / Go / Visual Studio | **None.** Both installers are self-contained; the Linux one needs `curl` on the host. |
 
 > **Antivirus note:** validation scripts can trigger AV by design. If your
 > security policy permits a scoped exception, limit it to the Morgana
@@ -200,9 +204,9 @@ The licence-owner email identifies the contract owner and can differ from the
 Morgana login. The activation key is stable across renewals.
 
 > [!NOTE]
-> This folder is an installation-test candidate ($releaseTag, VM acceptance
-> pending). Do not treat the onboarding as released until the published build
-> has passed the clean-VM acceptance flow.
+> This folder is an installation-test candidate. The Windows build is pending a
+> clean-VM acceptance; the Ubuntu server build passed it on 20 December 2026.
+> Do not treat either as a released build until both flows have passed.
 
 ---
 
@@ -351,7 +355,7 @@ deliberately. Delete it manually for a complete removal.
 | Symptom | Cause | Fix |
 |---------|-------|-----|
 | Browser warns about the certificate | The self-signed cert was not trusted | Open `https://localhost:8888` once and accept, or reinstall |
-| `ERR_CONNECTION_REFUSED` on 8888 | Service not running | `sc query Morgana` then `sc start Morgana` |
+| `ERR_CONNECTION_REFUSED` on 8888 | Service not running | Windows: `sc query Morgana` then `sc start Morgana`. Linux: `systemctl status morgana`, then `journalctl -u morgana -e` |
 | UI loads, API calls fail | API key missing in the browser | Sign in again |
 | Agent never appears | Port 8888 blocked, or agent not installed as Administrator | Check firewall and run the deploy command elevated |
 | AI Pack stuck in `DOWNLOADING` | No route to the model host | Use the offline import path |

@@ -165,7 +165,7 @@ The real power of the X3M.AI ecosystem is the pipeline between intelligence and 
 5. **Review** — Inspect raw output and, when configured, optional AI review and Detection Fabric evidence
 6. **Synchronise results** — Refresh Merlino to retrieve current Morgana execution and detection fields
 
-**Get Morgana** — Windows installer from Camelot; Community is free, Professional and Service Provider are commercial plans. Linux server availability is confirmed with support; Camelot does not publish a Linux package or source guide.
+**Get Morgana** — Windows installer and Ubuntu server installer both from Camelot; Community is free, Professional and Service Provider are commercial plans.
 
 ---
 
