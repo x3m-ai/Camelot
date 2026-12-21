@@ -1,6 +1,6 @@
 # Merlino — Morgana feature, with the optional Excel add-in
 
-> **Read this first.** Merlino is a **feature of Morgana**, not a separate product: ATT&CK modelling, threat profiles, coverage and Validation Packages live in the Morgana UI and database, and assessments are created in Morgana. This manual documents that feature and, separately, the **optional** Excel add-in, which is kept for workbook-based data collection, is no longer developed, and is supported best-effort only. Features that still exist in the add-in are being moved into Morgana over time.
+> **Read this first.** Merlino is a **feature of Morgana**, not a separate product: ATT&CK modelling, threat profiles, coverage and Validation Packages live in the Morgana UI and database, and assessments are created in Morgana. This manual documents that feature and, separately, the **optional** Excel add-in, which is kept for workbook-based data collection, is no longer developed, and is supported best-effort only.
 
 > **Applies to:** the Excel add-in, implementation package 0.4.0; public Office manifest 1.5.0.0 (last verified 27 August 2026). The Morgana feature ships with the server.
 > **Audience:** CTI analysts, Detection Engineers, Purple Teams, Red Teams, workbook owners, and Microsoft 365 administrators

@@ -139,4 +139,4 @@ See [Validation Packages in Merlino](../merlino/validation-packages.md) and [Mor
 
 ## Installation
 
-Morgana is free to download. The Camelot distribution is the Windows installer; Community is free and Professional/Service Provider are commercial plans. See the [Morgana Install Guide](../../morgana/Install/README.md) for the Windows installer (`Morgana-Server-Setup.exe`) and the exact installation steps. Linux server: `curl -fsSL https://raw.githubusercontent.com/x3m-ai/Camelot/main/morgana/Install/install-linux.sh | sudo bash` (or see the [Install folder](../../morgana/Install/README.md)); updates are `sudo morgana-update`.
+Morgana is open source and free for everyone, with Windows and Linux installers published here. See the [Morgana Install Guide](../../morgana/Install/README.md) for the Windows installer (`Morgana-Server-Setup.exe`) and the exact installation steps. Linux server: `curl -fsSL https://raw.githubusercontent.com/x3m-ai/Camelot/main/morgana/Install/install-linux.sh | sudo bash` (or see the [Install folder](../../morgana/Install/README.md)); updates are `sudo morgana-update`.

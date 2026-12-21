@@ -66,7 +66,7 @@ Morgana is free to download. The installed server uses the same application; the
 - **Professional** — commercial plan for an organisation's internal use, with integrations, Detection Fabric, automation and advanced AI.
 - **Service Provider** — Professional capabilities plus provider operator seats and authorised customer service delivery.
 
-Community is available without a licence key. Professional and Service Provider are purchased on [x3m.ai/licensing](https://x3m.ai/licensing/) and activated under **Licensing → Activate License** with the licence-owner email and activation key from the purchase email. The licence-owner email can differ from the Morgana login; the activation key is stable across renewals. See [5.5 Activate your licence](#55-activate-your-licence).
+Morgana is open source and free: no edition, no locked feature. A licence key exists only for commercial support and delivery rights, arranged on [x3m.ai/licensing](https://x3m.ai/licensing/), and is activated under **Licensing → Activate License**. The licence-owner email can differ from the Morgana login; the activation key is stable across renewals. See [5.5 Activate your licence](#55-activate-your-licence).
 
 Some capabilities are optional because they depend on external services:
 
@@ -314,7 +314,7 @@ There is no automatic certificate-renewal UI in 0.4.x. Monitor expiry through yo
 
 ### 5.5 Activate your licence
 
-Morgana is free to download. Community is available without a licence key; Professional and Service Provider are commercial plans purchased on [x3m.ai/licensing](https://x3m.ai/licensing/).
+Morgana is open source and free to download and use. Commercial support is arranged on [x3m.ai/licensing](https://x3m.ai/licensing/) when needed.
 
 After signing in:
 

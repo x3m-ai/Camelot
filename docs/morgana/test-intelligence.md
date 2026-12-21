@@ -50,9 +50,10 @@ Package != Campaign          Catalogue row != final Validation Package
 | All Variants | Every eligible Variant |
 | Custom Selection | Operator-selected Variants |
 
-Community includes manual execution, Test Intelligence, custom selection and
-representative calibration. Smart Sample, All Variants, bulk parameter packs,
-Detection Fabric and Automation Center are Professional capabilities.
+There is one product, with everything in it: manual execution, Test Intelligence,
+custom selection, representative calibration, Smart Sample, All Variants, bulk
+parameter packs, Detection Fabric and the Automation Center. Only commercial
+support and delivery rights are agreed separately.
 
 ## Legacy sync appendix
 

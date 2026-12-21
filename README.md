@@ -34,7 +34,7 @@
 ---
 
 > ### Merlino is free. Morgana is free to download.
-> *Community is free. Professional and Service Provider are commercial plans. Sponsorship remains optional.*
+> *Open source and free for everyone. Commercial support is optional. Sponsorship remains optional.*
 >
 > [![Sponsor on GitHub](https://img.shields.io/badge/♥_Sponsor-GitHub%20Sponsors-ea4aaa?style=for-the-badge&logo=github-sponsors&logoColor=white)](https://github.com/sponsors/x3m-ai)
 
@@ -49,11 +49,11 @@
 | Tool | What It Does | Install |
 |---|---|---|
 | **Merlino** | Threat-intelligence module **inside Morgana** -- MITRE ATT&CK analysis, coverage heatmaps, AI-powered threat review, CVE enrichment, MISP integration. The Excel add-in is an optional front-end for existing workbooks | [Open the manual](merlino/README.md) |
-| **Morgana** | Advanced Red Team platform for adversary emulation and penetration testing — AI-powered test review, Excalibur curated attack packs, Purple Team automation. Free to download; Community is free, Professional and Service Provider are commercial plans | [Download free](https://github.com/x3m-ai/Camelot/blob/main/morgana/README.md#4-install-the-morgana-server) |
+| **Morgana** | Open-source cyber platform — cyber intelligence, red, blue and purple teaming, detection validation and 30,000+ scripts in one automated system. Free to download; commercial support optional | [Download free](https://github.com/x3m-ai/Camelot/blob/main/morgana/README.md#4-install-the-morgana-server) |
 
 Merlino is not a separate product any more: the module runs inside Morgana, so threat analysis, capability intent and Validation Packages share one platform and one database. The Excel add-in remains available for importing and enriching existing workbook data, and is no longer on the critical path.
 
-> **Free download is not the same as all features free.** Merlino is free. Morgana Community is free; Professional and Service Provider require an activated commercial licence. Prices and current terms are on [x3m.ai/licensing](https://x3m.ai/licensing/).
+> **No editions.** Morgana is open source and free to install for anyone, with every capability included. The repository is private for now; the licence is free. Commercial support is available on [x3m.ai/licensing](https://x3m.ai/licensing/).
 
 ---
 
@@ -143,7 +143,7 @@ Morgana integrates cutting-edge AI directly into the Red Team workflow:
 
 ### Free to download, commercially licensed plans
 
-Morgana is free to download from Camelot. The **Community** plan is free; **Professional** and **Service Provider** are commercial plans purchased on [x3m.ai/licensing](https://x3m.ai/licensing/). Free download does not mean every feature is free: the active plan is determined by the licence you activate. See [Activate your licence](morgana/README.md#55-activate-your-licence).
+Morgana is free to download from Camelot and free to use: there is no community edition and no locked feature. Commercial support and delivery rights are agreed separately, when needed.
 
 > **Download Morgana:** on Windows run the installer `Morgana-Server-Setup.exe` from the [Install directory](https://github.com/x3m-ai/Camelot/tree/main/morgana/Install), or see the [installation guide](https://github.com/x3m-ai/Camelot/blob/main/morgana/README.md#4-install-the-morgana-server) for the exact steps and prerequisites. The exact candidate version, SHA-256, signature and download URLs are in the [release manifest](https://github.com/x3m-ai/Camelot/blob/main/morgana/Install/release-manifest.json). On Ubuntu, run one line as root: `curl -fsSL https://raw.githubusercontent.com/x3m-ai/Camelot/main/morgana/Install/install-linux.sh | sudo bash` (the pointer always resolves the newest release, verified by SHA-256; updates afterwards are `sudo morgana-update`).
 
@@ -169,7 +169,7 @@ The real power of the X3M.AI ecosystem is the pipeline between intelligence and 
 5. **Review** — Inspect raw output and, when configured, optional AI review and Detection Fabric evidence
 6. **Synchronise results** — Refresh Merlino to retrieve current Morgana execution and detection fields
 
-**Get Morgana** — Windows installer and Ubuntu server installer both from Camelot; Community is free, Professional and Service Provider are commercial plans.
+**Get Morgana** — Windows installer and Ubuntu server installer both from Camelot; open source and free for everyone.
 
 ---
 
@@ -224,7 +224,7 @@ If you have built something with Merlino -- a useful script, a creative template
 
 ### Merlino is free. Morgana is free to download.
 
-*Community is free. Professional and Service Provider are commercial plans. Sponsorship is optional.*
+*Open source and free for everyone. Commercial support is optional. Sponsorship is optional.*
 
 <br>
 
@@ -258,7 +258,7 @@ For partnership inquiries or enterprise collaboration, contact us at **support@x
 This repository (documentation and community content) is licensed under the [MIT License](LICENSE).
 
 - **Merlino Add-in** is free, no registration, distributed under its own EULA
-- **Morgana** is free to download from Camelot; Community is free, while Professional and Service Provider require a paid licence. Distributed under its own EULA. Use only for authorised operations.
+- **Morgana** is open source and free to download and use from Camelot. Distributed under its own licence. Use only for authorised operations.
 
 ---
 

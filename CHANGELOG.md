@@ -14,9 +14,8 @@ Documentation-only alignment; no product behavior or release acceptance is
 claimed by this entry.
 
 ### Changed
-- Licensing language: Merlino is free; Morgana is free to download, Community is
-  free, Professional and Service Provider are commercial plans. Removed blanket
-  “zero subscription fees” / “no paywall” claims.
+- Licensing language: Merlino is free; Morgana is free to download. (Superseded in
+  December 2026: no editions at all — see below.)
 - Added plan prerequisites from the licensing registry for Industrial Lab,
   Mobile Lab, Detection Fabric, Automation Center and AI capabilities.
 - Added the public **Assessment → Validation Packages → Execution Plan → Test →

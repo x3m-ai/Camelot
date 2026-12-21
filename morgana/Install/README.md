@@ -189,9 +189,9 @@ This key connects Merlino and installs agents.
 
 ## Licensing and activation
 
-Morgana is free to download. **Community** is available without a licence key.
-**Professional** and **Service Provider** are commercial plans purchased on
-https://x3m.ai/licensing/.
+Morgana is open source and free for everyone; there is no community edition and
+no locked capability. Commercial support is arranged on https://x3m.ai/licensing/
+when needed.
 
 After first sign-in:
 
