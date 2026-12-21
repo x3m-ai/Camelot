@@ -196,9 +196,9 @@ when needed.
 After first sign-in:
 
 1. Open **Licensing â†’ Activate License**.
-2. Enter the **licence-owner email** and **activation key** from the purchase email.
+2. Enter the **licence-owner email** and **activation key** you received (only needed for a support agreement; the product runs without one).
 3. Open the approval email sent to the licence owner and confirm the intended installation.
-4. Return to Morgana and verify that the purchased plan is active.
+4. Return to Morgana and verify that the support agreement is active.
 
 The licence-owner email identifies the contract owner and can differ from the
 Morgana login. The activation key is stable across renewals.

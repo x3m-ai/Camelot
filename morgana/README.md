@@ -314,16 +314,16 @@ There is no automatic certificate-renewal UI in 0.4.x. Monitor expiry through yo
 
 ### 5.5 Activate your licence
 
-Morgana is open source and free to download and use. Commercial support is arranged on [x3m.ai/licensing](https://x3m.ai/licensing/) when needed.
+Morgana is open source and free to download and use: **no licence key is needed to run it**. A key exists only for a commercial support agreement or for delivering with Morgana on behalf of customers; arrange one on [x3m.ai/licensing](https://x3m.ai/licensing/) if you need it.
 
-After signing in:
+When you have a key, after signing in:
 
 1. Open **Licensing → Activate License**.
-2. Enter the **licence-owner email** and the **activation key** from the purchase email.
+2. Enter the licence-owner email and the activation key you received.
 3. Open the approval email sent to the licence owner and confirm the intended installation.
-4. Return to Morgana and check that the purchased plan is active.
+4. Return to Morgana and check that the support agreement is active.
 
-The licence-owner email identifies the owner of the contract; it can differ from the email used to sign in to Morgana. The activation key is stable across renewals. If the licence is not active, check the installation approval and contact support@x3m.ai.
+The licence-owner email identifies the contract owner; it can differ from the email used to sign in. The key is stable across renewals. If the key is not accepted, check the installation approval and contact support@x3m.ai.
 
 ## 6. Authentication, Users, and API Keys
 
@@ -2334,7 +2334,7 @@ No. Excalibur is the native package model. Some community Excalibur-format packs
 
 ### Can the server run on Linux?
 
-The server supports Windows and Linux. The Camelot distribution is the Windows installer `Morgana-Server-Setup.exe`; Camelot does not publish a Linux package or source guide. Contact support@x3m.ai to confirm the current approved Linux server procedure.
+The server supports Windows and Linux. The Windows installer `Morgana-Server-Setup.exe` and the Ubuntu one-line installer both live in the [Install folder](Install/README.md); Linux upgrades are `sudo morgana-update`.
 
 ### Can I update Agents from the server?
 

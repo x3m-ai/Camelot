@@ -53,7 +53,7 @@
 
 Merlino is not a separate product any more: the module runs inside Morgana, so threat analysis, capability intent and Validation Packages share one platform and one database. The Excel add-in remains available for importing and enriching existing workbook data, and is no longer on the critical path.
 
-> **No editions.** Morgana is open source and free to install for anyone, with every capability included. The repository is private for now; the licence is free. Commercial support is available on [x3m.ai/licensing](https://x3m.ai/licensing/).
+> **No editions.** Morgana is open source and free to install for anyone, with every capability included. The repository is private while the public source is prepared for publication; the licence is free now. Commercial support is optional, on [x3m.ai/licensing](https://x3m.ai/licensing/).
 
 ---
 
@@ -141,7 +141,7 @@ Morgana integrates cutting-edge AI directly into the Red Team workflow:
 - **AI-driven scenario planning** — Combined with Merlino's AI Assistant, teams can generate full Red Team operation plans based on threat intelligence and MITRE ATT&CK coverage gaps
 - **Intelligent Reports** — An optional Report Agent analyses a selected Test scope and produces evidence-referenced findings, limitations, and retest criteria
 
-### Free to download, commercially licensed plans
+### Open source and free
 
 Morgana is free to download from Camelot and free to use: there is no community edition and no locked feature. Commercial support and delivery rights are agreed separately, when needed.
 
@@ -241,7 +241,7 @@ If you have built something with Merlino -- a useful script, a creative template
 
 <br>
 
-*Sponsorship is optional. It does not change plan entitlements.*
+*Sponsorship is optional. Nothing is gated: every capability is in the free product.*
 
 </div>
 
