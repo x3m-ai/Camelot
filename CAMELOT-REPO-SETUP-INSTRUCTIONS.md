@@ -13,7 +13,7 @@
 
 **X3M.AI Ltd** builds cybersecurity tools. The two main products are:
 
-- **Merlino** -- A Microsoft Excel Add-in for Cyber Threat Intelligence (CTI). It integrates MITRE ATT&CK, Red Team operations, AI analysis, CVE enrichment, MISP intelligence sharing, and more into a unified Excel workbench. Merlino is **free** and distributed via Cloudflare Pages at `https://merlino-addin.pages.dev`. The source code is in a **private** repo (`x3m-ai/Merlino`).
+- **Merlino** -- the Cyber Threat Intelligence (CTI) **feature of Morgana**: ATT&CK modelling, threat profiles, coverage and Validation Packages inside the Morgana platform. An optional Excel add-in still exists for workbook-based data collection, is no longer developed, and is best-effort supported; it is distributed via Cloudflare Pages at `https://merlino-addin.pages.dev` from a private repo (`x3m-ai/Merlino`).
 
 - **Morgana Arsenal** -- A fork of MITRE Caldera for Red Team adversary emulation. It is already a **public** repo at `x3m-ai/Morgana-Arsenal`.
 

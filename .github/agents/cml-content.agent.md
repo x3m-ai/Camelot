@@ -1,5 +1,5 @@
 ---
-description: "Use when: adding or updating community content in Camelot — lab guides, Purple Teaming labs, Merlino Excel templates, PowerShell export scripts, Morgana getting-started docs, Merlino docs, training materials, README updates, CHANGELOG. Trigger words: lab, laboratory, template, excel template, powershell script, community doc, getting started, training, merlino template, morgana doc, lab guide, purple team lab."
+description: "Use when: adding or updating community content in Camelot (Morgana is the product; Merlino is its internal CTI feature, the Excel add-in is optional) — lab guides, Purple Teaming labs, Merlino Excel templates, PowerShell export scripts, Morgana getting-started docs, Merlino docs, training materials, README updates, CHANGELOG. Trigger words: lab, laboratory, template, excel template, powershell script, community doc, getting started, training, merlino template, morgana doc, lab guide, purple team lab."
 name: "cml-Content"
 model: "claude-3-5-haiku"
 tools: [read, edit, search]

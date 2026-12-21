@@ -1,5 +1,7 @@
 # Assessment to Validation Packages
 
+> **Scope.** Valid here whether Merlino is used inside Morgana (default) or through the optional Excel add-in; assessments are created in Morgana.
+
 > **Audience:** Merlino analysts, detection engineers and Purple Team leads.
 > **Status:** describes the current Assessment → Threat Profile → Catalogue →
 > Validation Package flow. Use synthetic or approved data in examples.

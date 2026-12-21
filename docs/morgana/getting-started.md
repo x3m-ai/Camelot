@@ -115,13 +115,15 @@ does not cover every MASTG test, and Morgana does not claim it does. See
 
 ---
 
-## Integration with Merlino
+## Merlino, built into Morgana
 
-**Merlino** is the intelligence layer. **Morgana** is the execution layer — free to download from Camelot, used only for authorised operations. Community is free; Professional and Service Provider are commercial plans.
+**Merlino** is the threat-intelligence feature *of Morgana*: ATT&CK modelling, threat profiles, coverage and Validation Packages live in the Morgana UI and its database. Morgana is the product and the only component you deploy; the optional Excel add-in is a front-end for teams that already work in workbooks and is supported best-effort.
+
+Assessments are created inside Morgana. Nothing below requires Excel unless you choose the add-in.
 
 Current package flow:
 
-1. In Merlino, open **Settings** and enter your Morgana server URL and API key.
+1. (Add-in only) In Merlino, open **Settings** and enter your Morgana server URL and API key.
 2. Build the threat profile and Catalogue (import MITRE ATT&CK data, select groups, run CrossPick analysis).
 3. Open **Tests & Operations → Validation Packages** and generate or review the candidate packages.
 4. **Check with Morgana** — read-only capability resolution. It creates 0 packages, Chains, Campaigns, Plans, Tests or runs.

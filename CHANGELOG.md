@@ -2,6 +2,12 @@
 
 All notable releases and updates for the X3M.AI ecosystem are documented here.
 
+## Documentation repositioning (December 2026)
+
+- **Morgana is the product.** Merlino is its internal threat-intelligence feature (ATT&CK, threat profiles, coverage, Validation Packages); assessments are created in Morgana.
+- The **Excel add-in** is now documented as optional, no longer developed and best-effort supported. Labs and guides that describe it carry a scope banner.
+- Linux server install and update are published from this repository.
+
 ## Unreleased — Public documentation alignment (10 November 2026)
 
 Documentation-only alignment; no product behavior or release acceptance is

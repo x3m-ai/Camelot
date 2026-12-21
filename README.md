@@ -62,7 +62,9 @@ Merlino is not a separate product any more: the module runs inside Morgana, so t
 > ### [Merlino module and Excel add-in manual](merlino/README.md)
 > The module lives in the Morgana UI. The manual documents that module and, separately, the optional Excel add-in for workbook-based data integration.
 
-Merlino is the threat-intelligence half of Morgana: ATT&CK modelling, threat profiles, coverage and validation packages are part of the platform. The Excel add-in is a companion tool for teams that keep data in workbooks -- useful, optional, and replaceable by the UI.
+Merlino is the threat-intelligence **feature of Morgana**: ATT&CK modelling, threat profiles, coverage and Validation Packages are part of the platform, its UI and its database. Assessments are created in Morgana.
+
+> **Support status.** Morgana is the product. Merlino runs inside it. The Excel add-in is an **optional** companion for teams that already keep data in workbooks: it is still usable, but no longer developed and only best-effort supported. New capability lands in the Morgana UI; if you do not need Excel, you do not need the add-in.
 
 ### Key Capabilities
 
@@ -77,13 +79,15 @@ Merlino is the threat-intelligence half of Morgana: ATT&CK modelling, threat pro
 - **Adaptive Reports** -- Generate self-contained HTML reports shareable with anyone
 - **Attack Knowledge Graph** -- Interactive force-directed visualization of relationships between threat actors and techniques
 
-### Install Merlino
+### Using Merlino
 
-Merlino is distributed through the Microsoft Marketplace and installed from inside Excel: open Excel, open the add-ins / Microsoft Marketplace, search for **Merlino** and check the publisher **X3M.AI LTD**, then select **Add**. No download or BAT installer is required. See the [Merlino User and Administrator Manual](merlino/README.md#5-install-merlino) for details and the [official listing](https://marketplace.microsoft.com/en-us/product/wa200010289).
+Inside Morgana nothing has to be installed: the feature is part of the platform.
+
+The optional Excel add-in is distributed through the Microsoft Marketplace and installed from inside Excel: open Excel, open the add-ins / Microsoft Marketplace, search for **Merlino**, check the publisher **X3M.AI LTD**, then select **Add**. See the [add-in manual](merlino/README.md#5-install-merlino) and the [official listing](https://marketplace.microsoft.com/en-us/product/wa200010289).
 
 **[Merlino Portal](https://x3m.ai/merlino/)**
 
-Requirements:
+Requirements for the **add-in** (none of these apply to the Morgana UI):
 - Microsoft Excel with access to the add-ins / Microsoft Marketplace; some tenants block the Store
 - An organisation that allows Marketplace add-ins
 - Additional approved connectivity only for the optional imports, Morgana, MISP, or AI features in use

@@ -1,5 +1,7 @@
 # Merlino User Guide -- Lab 03 -- Red Team Testing with Morgana
 
+> **Scope.** Written for the **optional Excel add-in**. Merlino itself is a feature inside Morgana; the add-in is no longer developed and is best-effort supported.
+
 **Product:** Merlino v0.3.0  
 **Publisher:** X3M.AI Ltd  
 **Date:** March 2026  

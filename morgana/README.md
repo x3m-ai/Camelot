@@ -73,7 +73,7 @@ Some capabilities are optional because they depend on external services:
 - Excalibur catalog access requires HTTPS access to the public Camelot GitHub content.
 - Defender XDR ingestion requires a Microsoft Entra application and Microsoft Graph permissions.
 - AI features require a configured cloud provider or a local inference service.
-- Merlino integration requires the Merlino Excel Add-in.
+- The optional Excel add-in is a front-end to the same API; the Merlino feature itself ships inside Morgana and needs nothing extra.
 
 The server runs on Windows and Linux; both platforms are stable. Linux Agents are supported alongside Windows Agents, and individual Tests may target Windows, Linux, or macOS based on their platform metadata.
 

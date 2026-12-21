@@ -1,6 +1,8 @@
-# Getting Started with Merlino
+# Merlino: the Morgana feature and the optional add-in
 
-Merlino is a free Microsoft Excel Add-in for Cyber Threat Intelligence professionals. This guide gets you up and running in 5 minutes.
+> **Scope.** Merlino is built into Morgana — use the Morgana UI first. The Excel add-in described here is optional, no longer developed and best-effort supported; it is for teams that keep data in workbooks.
+
+This page gets the **add-in** running in 5 minutes. Morgana itself needs no add-in.
 
 ## Installation
 

@@ -1,10 +1,10 @@
-# Merlino User and Administrator Manual
+# Merlino — Morgana feature, with the optional Excel add-in
 
-> **Position (December 2026):** Merlino is a **module inside Morgana**. Threat intelligence, ATT&CK modelling, coverage and Validation Packages run in the Morgana UI and share its database. The **Excel add-in** described here is an optional integration for teams that keep data in workbooks -- not a required part of a Morgana deployment.
+> **Read this first.** Merlino is a **feature of Morgana**, not a separate product: ATT&CK modelling, threat profiles, coverage and Validation Packages live in the Morgana UI and database, and assessments are created in Morgana. This manual documents that feature and, separately, the **optional** Excel add-in, which is kept for workbook-based data collection, is no longer developed, and is supported best-effort only. Features that still exist in the add-in are being moved into Morgana over time.
 
-> **Applies to:** Merlino implementation package 0.4.0; public Office manifest 1.5.0.0 (last verified 27 August 2026)
+> **Applies to:** the Excel add-in, implementation package 0.4.0; public Office manifest 1.5.0.0 (last verified 27 August 2026). The Morgana feature ships with the server.
 > **Audience:** CTI analysts, Detection Engineers, Purple Teams, Red Teams, workbook owners, and Microsoft 365 administrators
-> **Product status:** Free Excel Add-in distributed through the Microsoft Marketplace and installed from inside Excel. The publisher on the official listing is **X3M.AI LTD**.
+> **Product status:** Excel Add-in distributed through the Microsoft Marketplace and installed from inside Excel. Optional and best-effort supported; the publisher on the official listing is **X3M.AI LTD**.
 
 > **Version note:** the version line above is a documentation baseline, not a
 > release acceptance. The served manifest
